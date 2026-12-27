@@ -1,9 +1,10 @@
 [device]
 codename = "ossi"
 brand = "OnePlus"
-model = "OnePlus Ace 7 Pro"
+model = "OnePlus Ace 7"
 ab = true
 soc = { hans = "第五代骁龙®8至尊版移动平台", hant = "Snapdragon® 8 Elite Gen 5 行動平台", en = "Snapdragon® 8 Elite Gen 5 Mobile Platform" }
+# ColorOS keeps its build in ro.build.display.id, as PYF110_17.0.0.154(CN01).
 os_version_prop = "ro.build.display.id"
 
 [display]

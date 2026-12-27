@@ -68,6 +68,10 @@ enum Cmd {
         /// The monospaced typeface's licence, which goes with it.
         #[arg(long)]
         mono_license: PathBuf,
+        /// Preserve the verbatim signed AVB0 vbmeta block from the stock
+        /// recovery image (`vbmetafixed` layout for pseudo-relocked / efisp devices).
+        #[arg(long)]
+        vbmetafixed: bool,
         #[arg(long)]
         out: PathBuf,
     },
@@ -125,7 +129,7 @@ fn main() -> Result<()> {
             img.kernel = BootImage::read(&kernel)?.kernel;
             write(&out, &img, &img.to_bytes()?)
         }
-        Cmd::Recovery { stock, binary, system_init, config, font, mono, mono_license, out } => {
+        Cmd::Recovery { stock, binary, system_init, config, font, mono, mono_license, vbmetafixed, out } => {
             let size = partition_size(&stock)?;
             let mut img = BootImage::read(&stock)?;
             let mut rd = Ramdisk::decode(&img.ramdisk)?;
@@ -193,13 +197,19 @@ fn main() -> Result<()> {
             rd.replace(paths::PROP_DEFAULT, props)?;
             img.ramdisk = rd.encode()?;
             let bytes = img.to_bytes()?;
-            // The bootloader holds the rollback index of each partition
-            // against the one stored on the phone: the stock recovery set
-            // the bar the built recovery has to keep up with, as an index
-            // below it is refused as a rollback even unlocked.
-            let rollback_index = avb::stock_rollback_index(&std::fs::read(&stock).with_context(|| format!("read {}", stock.display()))?)
-                .with_context(|| format!("{} has no vbmeta image the rollback index is read of", stock.display()))?;
-            write(&out, &img, &avb::footed(&bytes, "recovery", size, &Sha256::digest(&bytes), rollback_index)?)
+            let stock_bytes = std::fs::read(&stock).with_context(|| format!("read {}", stock.display()))?;
+            let final_bytes = if vbmetafixed {
+                avb::footed_with_stock_vbmeta(&bytes, &stock_bytes, size)?
+            } else {
+                // The bootloader holds the rollback index of each partition
+                // against the one stored on the phone: the stock recovery set
+                // the bar the built recovery has to keep up with, as an index
+                // below it is refused as a rollback even unlocked.
+                let rollback_index = avb::stock_rollback_index(&stock_bytes)
+                    .with_context(|| format!("{} has no vbmeta image the rollback index is read of", stock.display()))?;
+                avb::footed(&bytes, "recovery", size, &Sha256::digest(&bytes), rollback_index)?
+            };
+            write(&out, &img, &final_bytes)
         }
         Cmd::Stock { config, out } => {
             let stock = skyward_config::DeviceConfig::load(&config)?.stock.with_context(|| format!("{} names no stock build", config.display()))?;

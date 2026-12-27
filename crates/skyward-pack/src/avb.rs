@@ -120,6 +120,44 @@ pub fn stock_rollback_index(stock: &[u8]) -> Option<u64> {
     Some(u64::from_be_bytes(header[112..120].try_into().ok()?))
 }
 
+/// `image` grown to fill `partition_size` bytes while preserving the verbatim
+/// signed `AVB0` vbmeta block from `stock` and updating the trailing `AVBf`
+/// footer (`vbmetafixed` layout for pseudo-relocked / `efisp` devices).
+pub fn footed_with_stock_vbmeta(image: &[u8], stock: &[u8], partition_size: usize) -> Result<Vec<u8>> {
+    ensure!(stock.len() >= FOOTER_LEN, "stock image is too short to hold an AVB footer");
+    let stock_footer = &stock[stock.len() - FOOTER_LEN..];
+    ensure!(&stock_footer[..4] == b"AVBf", "stock image does not end in an AVBf footer");
+    let stock_vo = u64::from_be_bytes(stock_footer[20..28].try_into().unwrap()) as usize;
+    let stock_vs = u64::from_be_bytes(stock_footer[28..36].try_into().unwrap()) as usize;
+    ensure!(
+        stock_vs >= HEADER_LEN && stock_vo + stock_vs <= stock.len() - FOOTER_LEN,
+        "stock AVBf footer points outside the stock image"
+    );
+    let stock_vbmeta = &stock[stock_vo..stock_vo + stock_vs];
+    ensure!(&stock_vbmeta[..4] == b"AVB0", "stock vbmeta block does not start with AVB0");
+
+    let offset = image.len().next_multiple_of(BLOCK);
+    let end = offset + stock_vs.next_multiple_of(BLOCK);
+    ensure!(
+        end + BLOCK <= partition_size,
+        "a {}-byte image and its {stock_vs}-byte stock vbmeta block do not fit a {partition_size}-byte partition",
+        image.len()
+    );
+    let mut out = Vec::with_capacity(partition_size);
+    out.extend_from_slice(image);
+    out.resize(offset, 0);
+    out.extend_from_slice(stock_vbmeta);
+    out.resize(partition_size - FOOTER_LEN, 0);
+    out.extend_from_slice(b"AVBf");
+    out.extend_from_slice(&1u32.to_be_bytes());
+    out.extend_from_slice(&0u32.to_be_bytes());
+    for n in [offset, offset, stock_vs] {
+        out.extend_from_slice(&(n as u64).to_be_bytes());
+    }
+    out.resize(partition_size, 0);
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
