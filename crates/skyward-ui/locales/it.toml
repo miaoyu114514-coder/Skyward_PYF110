@@ -87,6 +87,7 @@ orange = "Arancione · Sbloccato, sistema non verificato"
 red = "Rosso · Verifica non riuscita"
 
 [snapshot]
+until_checked = "Il sistema segnala un aggiornamento incompleto. Controllane lo stato in Android prima di riprovare."
 none = "Nessun aggiornamento in attesa di unione"
 written = "Aggiornamento scritto, in attesa di unione"
 merging = "Unione dell'aggiornamento in corso"
@@ -109,6 +110,7 @@ until_dealt_with = "Il secondo sistema non si avvia finché il sistema principal
 until_read = "Il secondo sistema non si avvia finché non si può leggere lo stato dell'aggiornamento."
 
 [snapshot.script]
+incomplete = "C'è un aggiornamento incompleto. Un file ZIP che riscrive le partizioni in super potrebbe danneggiarlo."
 unmerged = "L'unione di un aggiornamento di sistema non è terminata. Uno zip flashabile che riscrive le partizioni in super impedisce per sempre all'aggiornamento di terminare."
 failed = "L'unione di un aggiornamento di sistema non è riuscita e deve occuparsene il sistema. Uno zip flashabile che riscrive le partizioni in super impedisce per sempre all'aggiornamento di terminare."
 
@@ -153,7 +155,7 @@ older_android = "La partizione data di questo backup proviene da Android {was}, 
 [update.standing]
 records_unread = "Impossibile leggere i dati dell'aggiornamento in /metadata"
 not_written = "Aggiornamento non scritto del tutto"
-goes_on_in_system = "L'installazione prosegue all'avvio del sistema"
+check_in_system = "Non c'è ancora nulla da unire. Controlla lo stato dell'aggiornamento in Android."
 installed = "Aggiornamento installato"
 starts_and_merges = "Dopo il riavvio il nuovo sistema parte dallo slot {slot} e, una volta avviato, viene unito"
 reboot_from_system = "Riavvia da “Aggiornamento di sistema” nel sistema per avviare il nuovo sistema dello slot {slot}"

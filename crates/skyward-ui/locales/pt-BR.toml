@@ -87,6 +87,7 @@ orange = "Laranja · Desbloqueado, então o sistema não é verificado"
 red = "Vermelho · Falha na verificação"
 
 [snapshot]
+until_checked = "O sistema registrou uma atualização incompleta. Confira o status no Android antes de tentar de novo."
 none = "Nenhuma atualização aguardando mesclagem"
 written = "Atualização gravada, aguardando mesclagem"
 merging = "Mesclando a atualização"
@@ -109,6 +110,7 @@ until_dealt_with = "O segundo sistema não inicia até o sistema principal resol
 until_read = "O segundo sistema não inicia até que o status da atualização possa ser lido."
 
 [snapshot.script]
+incomplete = "Há uma atualização incompleta. Um arquivo ZIP que grave nas partições de super pode danificá-la."
 unmerged = "Uma atualização do sistema ainda não terminou de ser mesclada. Um zip flashável que regrava partições em super impede que ela termine."
 failed = "A mesclagem de uma atualização do sistema falhou, e o sistema precisa resolver isso. Um zip flashável que regrava partições em super impede que ela termine."
 
@@ -153,7 +155,7 @@ older_android = "A partição data deste backup é do Android {was}, e este tele
 [update.standing]
 records_unread = "Falha ao ler os registros da atualização em /metadata"
 not_written = "A atualização não foi gravada por completo"
-goes_on_in_system = "A instalação continua quando o sistema iniciar"
+check_in_system = "Ainda não há nada para mesclar. Confira o status da atualização no Android."
 installed = "Atualização instalada"
 starts_and_merges = "Após reiniciar, o novo sistema inicia pelo slot {slot}, e a mesclagem ocorre em seguida"
 reboot_from_system = "Reinicie pela “Atualização do sistema” do sistema para iniciar o novo sistema do slot {slot}"

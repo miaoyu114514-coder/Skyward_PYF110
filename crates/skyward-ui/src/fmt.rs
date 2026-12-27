@@ -193,6 +193,7 @@ pub fn verified(l: Lang, state: &str) -> String {
 pub fn snapshot(l: Lang, s: &SnapshotState) -> &'static str {
     l.pick(match s {
         SnapshotState::None => texts::snapshot::NONE,
+        SnapshotState::Initiated => texts::update::standing::NOT_WRITTEN,
         SnapshotState::Snapshotted => texts::snapshot::WRITTEN,
         SnapshotState::Merging => texts::snapshot::MERGING,
         SnapshotState::MergeFailed => texts::snapshot::FAILED,
@@ -205,7 +206,7 @@ pub fn snapshot_note(l: Lang, s: &SnapshotState) -> Option<&'static str> {
     let text = match s {
         SnapshotState::None => return None,
         SnapshotState::Snapshotted | SnapshotState::Merging => texts::snapshot::flash::UNTIL_MERGED,
-        SnapshotState::MergeFailed => texts::snapshot::flash::UNTIL_DEALT_WITH,
+        SnapshotState::Initiated | SnapshotState::MergeFailed => texts::snapshot::flash::UNTIL_DEALT_WITH,
         SnapshotState::Unknown => texts::snapshot::flash::UNTIL_READ,
     };
     Some(l.pick(text))
@@ -229,7 +230,7 @@ pub fn snapshot_slot_note(l: Lang, s: &SnapshotState) -> Option<&'static str> {
     let text = match s {
         SnapshotState::None => return None,
         SnapshotState::Snapshotted | SnapshotState::Merging => texts::snapshot::slot::UNTIL_MERGED,
-        SnapshotState::MergeFailed => texts::snapshot::slot::UNTIL_DEALT_WITH,
+        SnapshotState::Initiated | SnapshotState::MergeFailed => texts::snapshot::slot::UNTIL_DEALT_WITH,
         SnapshotState::Unknown => texts::snapshot::slot::UNTIL_READ,
     };
     Some(l.pick(text))
@@ -252,7 +253,7 @@ pub fn snapshot_system_note(l: Lang, s: &SnapshotState) -> Option<&'static str> 
     let text = match s {
         SnapshotState::None => return None,
         SnapshotState::Snapshotted | SnapshotState::Merging => texts::snapshot::second_system::UNTIL_MERGED,
-        SnapshotState::MergeFailed => texts::snapshot::second_system::UNTIL_DEALT_WITH,
+        SnapshotState::Initiated | SnapshotState::MergeFailed => texts::snapshot::second_system::UNTIL_DEALT_WITH,
         SnapshotState::Unknown => texts::snapshot::second_system::UNTIL_READ,
     };
     Some(l.pick(text))
@@ -263,6 +264,7 @@ pub fn snapshot_system_note(l: Lang, s: &SnapshotState) -> Option<&'static str> 
 pub fn snapshot_script_note(l: Lang, s: &SnapshotState) -> Option<&'static str> {
     let text = match s {
         SnapshotState::None | SnapshotState::Unknown => return None,
+        SnapshotState::Initiated => texts::snapshot::script::INCOMPLETE,
         SnapshotState::Snapshotted | SnapshotState::Merging => texts::snapshot::script::UNMERGED,
         SnapshotState::MergeFailed => texts::snapshot::script::FAILED,
     };
@@ -275,7 +277,7 @@ pub fn snapshot_backup_note(l: Lang, s: &SnapshotState) -> Option<&'static str> 
     let text = match s {
         SnapshotState::None => return None,
         SnapshotState::Snapshotted | SnapshotState::Merging => texts::snapshot::backup::UNTIL_MERGED,
-        SnapshotState::MergeFailed => texts::snapshot::backup::UNTIL_DEALT_WITH,
+        SnapshotState::Initiated | SnapshotState::MergeFailed => texts::snapshot::backup::UNTIL_DEALT_WITH,
         SnapshotState::Unknown => texts::snapshot::backup::UNTIL_READ,
     };
     Some(l.pick(text))
@@ -288,6 +290,7 @@ pub fn backup_refusal(l: Lang, r: &BackupRefusal, restore: bool) -> String {
         BackupRefusal::Room { needed, free } => refused::room(l, gb(*needed), gb(*free)),
         BackupRefusal::Update(state) => l
             .pick(match (state, restore) {
+                (SnapshotState::Initiated, _) => texts::snapshot::UNTIL_CHECKED,
                 (SnapshotState::Snapshotted | SnapshotState::Merging, false) => refused::BACKUP_UNTIL_MERGED,
                 (SnapshotState::Snapshotted | SnapshotState::Merging, true) => refused::RESTORE_UNTIL_MERGED,
                 (SnapshotState::MergeFailed, false) => refused::BACKUP_UNTIL_DEALT_WITH,
@@ -319,7 +322,7 @@ pub fn update(l: Lang, s: &Standing, next: Option<Slot>) -> (&'static str, Optio
     match s {
         Standing::None => (l.pick(texts::snapshot::NONE), None),
         Standing::Unknown => (l.pick(texts::snapshot::UNREADABLE), line(standing::RECORDS_UNREAD)),
-        Standing::Writing => (l.pick(standing::NOT_WRITTEN), line(standing::GOES_ON_IN_SYSTEM)),
+        Standing::Writing => (l.pick(standing::NOT_WRITTEN), line(standing::CHECK_IN_SYSTEM)),
         Standing::Installed(installed) => {
             let slot = installed.letter();
             let detail = match next {
@@ -899,6 +902,7 @@ pub fn refusal(l: Lang, r: &Refusal, codename: &str, source: Source, zone: &Time
         (Refusal::OlderPatch { package, installed }, _) => refused::older_patch(l, package, installed),
         (Refusal::NoPartition, _) => said(refused::NO_PARTITION),
         (Refusal::Battery { level, charging }, _) => low_charge(l, *level, *charging),
+        (Refusal::Pending(SnapshotState::Initiated), _) => said(texts::snapshot::UNTIL_CHECKED),
         (Refusal::Pending(state), _) => refused::pending(l, snapshot(l, state)),
         (Refusal::OldHost, _) => said(refused::OLD_HOST),
         (Refusal::Unsigned, _) => said(refused::UNSIGNED),
@@ -1537,6 +1541,28 @@ mod tests {
         };
         assert_eq!(mount_failure(HANS, &mounting), "挂载 odm 失败：mount odm_b: /dev/block/dm-8 holds none of erofs, ext4, f2fs");
         assert_eq!(mount_failure(Lang::Hant, &mounting), "掛載 odm 失敗：mount odm_b: /dev/block/dm-8 holds none of erofs, ext4, f2fs");
+    }
+
+    #[test]
+    fn an_initiated_update_is_described_as_incomplete_where_it_holds_work_back() {
+        let state = SnapshotState::Initiated;
+        assert_eq!(snapshot(HANS, &state), "检测到未完成的更新记录");
+        assert_eq!(snapshot(HANS, &state), update(HANS, &Standing::Writing, Some(Slot::A)).0);
+        for note in [
+            snapshot_note(HANS, &state),
+            snapshot_slot_note(HANS, &state),
+            snapshot_system_note(HANS, &state),
+            snapshot_script_note(HANS, &state),
+            snapshot_backup_note(HANS, &state),
+        ] {
+            let note = note.expect("the operation still warns about the update");
+            assert!(!note.contains("合并"), "{note}");
+        }
+        let blocked = refusal(HANS, &Refusal::Pending(state), "ossi", Source::Computer, china());
+        assert!(blocked.contains("未完成的更新记录"));
+        for restore in [false, true] {
+            assert_eq!(backup_refusal(HANS, &BackupRefusal::Update(state), restore), blocked);
+        }
     }
 
     #[test]

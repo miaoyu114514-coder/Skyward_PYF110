@@ -87,6 +87,7 @@ orange = "Orange · Déverrouillé, système non vérifié"
 red = "Rouge · Échec de la vérification"
 
 [snapshot]
+until_checked = "Le système signale une mise à jour incomplète. Vérifiez son état dans Android avant de réessayer."
 none = "Aucune mise à jour en attente de fusion"
 written = "Mise à jour écrite, en attente de fusion"
 merging = "Fusion de la mise à jour en cours"
@@ -109,6 +110,7 @@ until_dealt_with = "Le second système ne démarre pas tant que le système prin
 until_read = "Le second système ne démarre pas tant que l’état de la mise à jour est illisible."
 
 [snapshot.script]
+incomplete = "Une mise à jour est incomplète. Un fichier ZIP qui réécrit les partitions de super risque de l’endommager."
 unmerged = "Une mise à jour du système n’a pas fini de fusionner. Un zip flashable qui réécrit des partitions de super l’empêche définitivement de se terminer."
 failed = "La fusion d’une mise à jour du système a échoué, et le système doit la traiter. Un zip flashable qui réécrit des partitions de super l’empêche définitivement de se terminer."
 
@@ -153,7 +155,7 @@ older_android = "La partition data de cette sauvegarde vient d’Android {was}, 
 [update.standing]
 records_unread = "Impossible de lire les enregistrements de la mise à jour dans /metadata"
 not_written = "La mise à jour n’est pas entièrement écrite"
-goes_on_in_system = "L’installation reprend au démarrage du système"
+check_in_system = "Rien à fusionner pour le moment. Vérifiez l’état de la mise à jour dans Android."
 installed = "Mise à jour installée"
 starts_and_merges = "Après un redémarrage, le nouveau système démarre depuis le slot {slot} et fusionne une fois démarré"
 reboot_from_system = "Redémarrez depuis «\u00A0Mise à jour du système\u00A0» dans le système pour lancer le nouveau système du slot {slot}"

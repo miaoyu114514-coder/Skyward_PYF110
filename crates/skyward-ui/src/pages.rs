@@ -26,7 +26,7 @@ use skyward_net::saved::Saved;
 use skyward_net::supplicant::Security;
 use skyward_net::wlan::{Bands, Network, Power, Stage as Joining};
 use skyward_systems::{Held, Other, Who};
-use skyward_vab::{Slot, Standing};
+use skyward_vab::{Slot, SnapshotState, Standing};
 use std::borrow::Cow;
 use std::path::Path;
 
@@ -247,7 +247,11 @@ pub fn home_with_active(cx: &Ctx, active: Option<Screen>) -> Frame {
         rows.push(Row::new(title).icon(RED, Icon::Battery).subtitle(note).trail(Trail::None));
         opens.push(None);
     }
-    if let Some(note) = fmt::snapshot_note(l, &i.snapshot) {
+    // An updater can leave a preparation record with nothing to merge.
+    // Show it in System update and on the operations it still restricts.
+    if i.snapshot != SnapshotState::Initiated
+        && let Some(note) = fmt::snapshot_note(l, &i.snapshot)
+    {
         rows.push(Row::new(fmt::snapshot(l, &i.snapshot)).icon(ORANGE, Icon::Layers).subtitle(note).trail(Trail::Arrow));
         opens.push(Some(Action::Open(Screen::Update)));
     }

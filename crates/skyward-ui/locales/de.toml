@@ -87,6 +87,7 @@ orange = "Orange · Entsperrt, das System wird nicht verifiziert"
 red = "Rot · Verifizierung fehlgeschlagen"
 
 [snapshot]
+until_checked = "Das System meldet ein unvollständiges Update. Prüfe vor einem neuen Versuch den Status in Android."
 none = "Kein Update wartet auf den Merge"
 written = "Update geschrieben, wartet auf den Merge"
 merging = "Update wird gemergt"
@@ -109,6 +110,7 @@ until_dealt_with = "Das Zweitsystem startet erst, wenn sich das Hauptsystem um d
 until_read = "Das Zweitsystem startet erst, wenn der Update-Status lesbar ist."
 
 [snapshot.script]
+incomplete = "Ein Update ist unvollständig. Eine ZIP-Datei, die Partitionen in super überschreibt, kann es beschädigen."
 unmerged = "Der Merge eines Systemupdates ist noch nicht abgeschlossen. Ein flashbares Zip, das Partitionen in super überschreibt, verhindert, dass das Update je abgeschlossen wird."
 failed = "Der Merge eines Systemupdates ist fehlgeschlagen, und das System muss sich darum kümmern. Ein flashbares Zip, das Partitionen in super überschreibt, verhindert, dass das Update je abgeschlossen wird."
 
@@ -153,7 +155,7 @@ older_android = "Die data-Partition dieser Sicherung stammt von Android {was}, u
 [update.standing]
 records_unread = "Die Update-Einträge in /metadata sind nicht lesbar"
 not_written = "Das Update ist nicht vollständig geschrieben"
-goes_on_in_system = "Die Installation geht weiter, sobald das System startet"
+check_in_system = "Es gibt noch nichts zusammenzuführen. Prüfe den Update-Status in Android."
 installed = "Update installiert"
 starts_and_merges = "Nach einem Neustart startet das neue System von Slot {slot} und wird danach gemergt"
 reboot_from_system = "Starte im Systemupdate des Systems neu, damit das neue System von Slot {slot} startet"

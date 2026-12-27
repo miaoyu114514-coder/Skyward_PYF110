@@ -135,6 +135,35 @@ mod tests {
     }
 
     #[test]
+    fn an_incomplete_update_has_no_merge_notice_or_swipe_but_still_protects_the_slot() {
+        let f = fonts();
+        let i = DeviceInfo { slot: Some(Slot::A), snapshot: SnapshotState::Initiated, ..info() };
+        let mut app = App::new(Screen::Home, W, H, PPD);
+        app.state.lang = Lang::Hans;
+        app.set_update(Standing::Writing);
+        app.set_boot_slots(Ok(BootSlots { active: Slot::A, bootable: [true, false], successful: [true, false] }));
+        crate::canvas::watch_texts();
+        assert!(!app.frame(&f, &i).hits.iter().any(|h| h.action == Action::Open(Screen::Update)));
+        assert!(!crate::canvas::take_watched().drawn.iter().any(|r| r.text.contains("等待合并")));
+
+        app.open(Screen::Advanced);
+        assert_eq!(tap(&mut app, &f, &i, Action::Open(Screen::Update)), vec![Effect::ReadUpdate]);
+        assert!(!swipes(&mut app, &f, &i), "there is nothing to merge yet");
+        app.open(Screen::Slot);
+        assert!(!swipes(&mut app, &f, &i), "the updater may already own snapshots");
+    }
+
+    #[test]
+    fn the_home_page_keeps_notices_for_merges_failures_and_unreadable_records() {
+        let f = fonts();
+        for snapshot in [SnapshotState::Snapshotted, SnapshotState::Merging, SnapshotState::MergeFailed, SnapshotState::Unknown] {
+            let i = DeviceInfo { snapshot, ..info() };
+            let mut app = App::new(Screen::Home, W, H, PPD);
+            assert!(app.frame(&f, &i).hits.iter().any(|h| h.action == Action::Open(Screen::Update)), "{snapshot:?}");
+        }
+    }
+
+    #[test]
     fn the_slot_page_switches_to_the_slot_picked() {
         let (f, i) = (fonts(), DeviceInfo { slot: Some(Slot::B), ..info() });
         let mut app = App::new(Screen::Reboot, W, H, PPD);

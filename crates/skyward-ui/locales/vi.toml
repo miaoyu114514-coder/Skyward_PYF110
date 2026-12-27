@@ -87,6 +87,7 @@ orange = "Cam · Đã mở khóa nên hệ thống không được xác minh"
 red = "Đỏ · Xác minh thất bại"
 
 [snapshot]
+until_checked = "Hệ thống ghi nhận một bản cập nhật chưa hoàn tất. Hãy kiểm tra trạng thái cập nhật trong Android trước khi thử lại."
 none = "Không có bản cập nhật nào chờ hợp nhất"
 written = "Đã ghi bản cập nhật, đang chờ hợp nhất"
 merging = "Đang hợp nhất bản cập nhật"
@@ -109,6 +110,7 @@ until_dealt_with = "Hệ thống thứ hai chỉ khởi động được sau khi
 until_read = "Hệ thống thứ hai chỉ khởi động được khi đọc được trạng thái bản cập nhật."
 
 [snapshot.script]
+incomplete = "Có bản cập nhật chưa hoàn tất. Tệp ZIP ghi vào các phân vùng trong super có thể làm hỏng bản cập nhật này."
 unmerged = "Một bản cập nhật hệ thống chưa hợp nhất xong. Gói zip flash ghi lại các phân vùng trong super sẽ khiến bản cập nhật đó không bao giờ hoàn tất được."
 failed = "Một bản cập nhật hệ thống hợp nhất thất bại và cần được hệ thống xử lý. Gói zip flash ghi lại các phân vùng trong super sẽ khiến bản cập nhật đó không bao giờ hoàn tất được."
 
@@ -153,7 +155,7 @@ older_android = "Phân vùng data của bản sao lưu này thuộc Android {was
 [update.standing]
 records_unread = "Không đọc được bản ghi cập nhật trong /metadata"
 not_written = "Bản cập nhật chưa được ghi xong"
-goes_on_in_system = "Việc cài sẽ tiếp tục khi hệ thống khởi động"
+check_in_system = "Chưa có bản cập nhật nào sẵn sàng hợp nhất. Hãy kiểm tra trạng thái cập nhật trong Android."
 installed = "Đã cài bản cập nhật"
 starts_and_merges = "Sau khi khởi động lại, hệ thống mới chạy từ khe {slot} và hợp nhất sau khi khởi động xong"
 reboot_from_system = "Hãy khởi động lại từ mục Cập nhật hệ thống của hệ thống để chạy hệ thống mới ở khe {slot}"

@@ -87,6 +87,7 @@ orange = "Turuncu · Kilit açık, sistem doğrulanmıyor"
 red = "Kırmızı · Doğrulama başarısız"
 
 [snapshot]
+until_checked = "Sistemde tamamlanmamış bir güncelleme kaydı var. Tekrar denemeden önce Android'de güncelleme durumunu kontrol edin."
 none = "Birleşmeyi bekleyen güncelleme yok"
 written = "Güncelleme yazıldı, birleşmeyi bekliyor"
 merging = "Güncelleme birleştiriliyor"
@@ -109,6 +110,7 @@ until_dealt_with = "Ana sistem güncellemeyi sonuçlandırana kadar ikinci siste
 until_read = "Güncelleme durumu okunana kadar ikinci sistem başlatılmaz."
 
 [snapshot.script]
+incomplete = "Bir güncelleme tamamlanmamış. super içindeki bölümlere yazan bir ZIP dosyası bu güncellemeye zarar verebilir."
 unmerged = "Bir sistem güncellemesinin birleştirilmesi henüz bitmedi. Flashlanabilir bir zip super içindeki bölümleri yeniden yazarsa bu güncelleme hiçbir zaman tamamlanamaz."
 failed = "Bir sistem güncellemesi birleştirilemedi ve sistemin bunu sonuçlandırması gerekiyor. Flashlanabilir bir zip super içindeki bölümleri yeniden yazarsa bu güncelleme hiçbir zaman tamamlanamaz."
 
@@ -153,7 +155,7 @@ older_android = "Bu yedekteki data bölümü Android {was} sürümünden, bu tel
 [update.standing]
 records_unread = "/metadata içindeki güncelleme kayıtları okunamadı"
 not_written = "Güncelleme tam olarak yazılmadı"
-goes_on_in_system = "Sistem başlayınca yükleme devam eder"
+check_in_system = "Henüz birleştirilecek bir güncelleme yok. Güncelleme durumunu Android'de kontrol edin."
 installed = "Güncelleme yüklendi"
 starts_and_merges = "Yeniden başlatınca yeni sistem {slot} slotundan başlar ve başladıktan sonra birleştirilir"
 reboot_from_system = "{slot} slotundaki yeni sistemi başlatmak için sistemin “Sistem güncellemesi” ekranından yeniden başlatın"

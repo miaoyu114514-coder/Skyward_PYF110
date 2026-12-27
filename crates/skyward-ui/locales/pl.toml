@@ -87,6 +87,7 @@ orange = "Pomarańczowy · Odblokowany, system bez weryfikacji"
 red = "Czerwony · Weryfikacja nieudana"
 
 [snapshot]
+until_checked = "System zgłasza nieukończoną aktualizację. Sprawdź jej stan w Androidzie przed ponowną próbą."
 none = "Brak aktualizacji do scalenia"
 written = "Aktualizacja zapisana, czeka na scalenie"
 merging = "Trwa scalanie aktualizacji"
@@ -109,6 +110,7 @@ until_dealt_with = "Drugi system nie uruchomi się, dopóki system główny nie 
 until_read = "Drugi system nie uruchomi się, dopóki nie uda się odczytać stanu aktualizacji."
 
 [snapshot.script]
+incomplete = "Aktualizacja nie jest ukończona. Plik ZIP zapisujący dane na partycjach w super może ją uszkodzić."
 unmerged = "Scalanie aktualizacji systemu jeszcze się nie zakończyło. Flashowalny zip, który nadpisuje partycje w super, sprawi, że aktualizacja nigdy się nie zakończy."
 failed = "Scalanie aktualizacji systemu nie powiodło się i system musi się z tym uporać. Flashowalny zip, który nadpisuje partycje w super, sprawi, że aktualizacja nigdy się nie zakończy."
 
@@ -153,7 +155,7 @@ older_android = "Partycja data w tej kopii pochodzi z Androida {was}, a ten tele
 [update.standing]
 records_unread = "Nie udało się odczytać zapisów aktualizacji w /metadata"
 not_written = "Aktualizacja nie jest w pełni zapisana"
-goes_on_in_system = "Instalacja potrwa dalej po uruchomieniu systemu"
+check_in_system = "Nie ma jeszcze czego scalać. Sprawdź stan aktualizacji w Androidzie."
 installed = "Aktualizacja zainstalowana"
 starts_and_merges = "Po restarcie nowy system uruchomi się ze slotu {slot}, a potem nastąpi scalenie"
 reboot_from_system = "Zrestartuj z „Aktualizacja systemu” w systemie, aby uruchomić slot {slot}"

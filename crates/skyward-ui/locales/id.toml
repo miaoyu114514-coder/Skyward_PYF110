@@ -87,6 +87,7 @@ orange = "Oranye · Tidak terkunci, sistem tidak diverifikasi"
 red = "Merah · Verifikasi gagal"
 
 [snapshot]
+until_checked = "Sistem mencatat update yang belum selesai. Periksa status update di Android sebelum mencoba lagi."
 none = "Tidak ada update untuk digabungkan"
 written = "Update sudah ditulis, menunggu digabungkan"
 merging = "Menggabungkan update"
@@ -109,6 +110,7 @@ until_dealt_with = "Sistem kedua tidak dimulai sampai sistem utama menangani upd
 until_read = "Sistem kedua tidak dimulai sampai status update dapat dibaca."
 
 [snapshot.script]
+incomplete = "Ada update yang belum selesai. File ZIP yang menulis ke partisi di super dapat merusak update ini."
 unmerged = "Update sistem belum selesai digabungkan. Zip flashable yang menulis ulang partisi di super membuat update itu tidak akan pernah selesai."
 failed = "Update sistem gagal digabungkan, dan sistem harus menanganinya. Zip flashable yang menulis ulang partisi di super membuat update itu tidak akan pernah selesai."
 
@@ -153,7 +155,7 @@ older_android = "Partisi data dalam cadangan ini berasal dari Android {was}, sed
 [update.standing]
 records_unread = "Tidak dapat membaca catatan update di /metadata"
 not_written = "Update belum selesai ditulis"
-goes_on_in_system = "Penginstalan berlanjut setelah sistem booting"
+check_in_system = "Belum ada yang siap digabungkan. Periksa status update di Android."
 installed = "Update terinstal"
 starts_and_merges = "Setelah mulai ulang, sistem baru booting dari slot {slot}, lalu update digabungkan"
 reboot_from_system = "Mulai ulang dari Update sistem di sistem untuk memulai sistem baru di slot {slot}"

@@ -87,6 +87,7 @@ orange = "橙色 · 设备已解锁，不验证系统"
 red = "红色 · 验证失败"
 
 [snapshot]
+until_checked = "检测到未完成的更新记录。请在系统中检查更新状态后重试。"
 none = "暂无待合并的更新"
 written = "更新已写入，等待合并"
 merging = "正在合并更新"
@@ -109,6 +110,7 @@ until_dealt_with = "在主系统中处理完成更新前，暂不切换到第二
 until_read = "读取到更新状态前，暂不切换到第二系统。"
 
 [snapshot.script]
+incomplete = "检测到未完成的更新记录。刷机包改写 super 中的分区可能会破坏这次更新。"
 unmerged = "系统更新尚未完成合并。刷机包改写 super 中的分区，会导致这次更新无法完成。"
 failed = "系统更新合并失败，需在系统中处理。刷机包改写 super 中的分区，会导致这次更新无法完成。"
 
@@ -152,8 +154,8 @@ older_android = "该备份的 data 分区来自 Android {was}，本机当前为 
 
 [update.standing]
 records_unread = "无法读取 /metadata 中的更新记录"
-not_written = "更新未写入完成"
-goes_on_in_system = "启动系统后将继续安装"
+not_written = "检测到未完成的更新记录"
+check_in_system = "当前无需合并，可在系统中查看状态"
 installed = "更新已安装"
 starts_and_merges = "重启后将从槽位 {slot} 启动新系统，启动后自动合并"
 reboot_from_system = "需在系统的「系统更新」中重启，才会从槽位 {slot} 启动新系统"
@@ -167,7 +169,7 @@ cleared_next_start = "下次启动系统时将清理更新留下的文件"
 
 [update.value]
 none = "暂无"
-not_written = "未写入完成"
+not_written = "未完成"
 installed = "已安装"
 waiting = "等待合并"
 merging = "正在合并"

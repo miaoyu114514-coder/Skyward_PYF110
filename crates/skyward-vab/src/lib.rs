@@ -80,14 +80,16 @@ pub fn current_slot() -> Result<Option<Slot>> {
     }
 }
 
-/// Virtual A/B update phase as libsnapshot records it. Anything but `None`
-/// means dynamic partitions have live snapshots, and writing them would
-/// corrupt the pending update.
+/// Virtual A/B update phase as libsnapshot records it. Only `None` rules
+/// out snapshots that a write to dynamic partitions could corrupt.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SnapshotState {
     /// No update in flight.
     None,
-    /// An update is being written, or is written and waits to be booted.
+    /// The updater started preparing an update. It may already own snapshots,
+    /// but has not reported that it finished writing the new slot.
+    Initiated,
+    /// An update is written and waits to be booted and confirmed.
     Snapshotted,
     /// Snapshots are being merged back into the base partitions.
     Merging,
@@ -216,7 +218,8 @@ impl UpdateState {
     fn phase(self) -> SnapshotState {
         match self {
             UpdateState::None | UpdateState::MergeCompleted | UpdateState::Cancelled => SnapshotState::None,
-            UpdateState::Initiated | UpdateState::Unverified => SnapshotState::Snapshotted,
+            UpdateState::Initiated => SnapshotState::Initiated,
+            UpdateState::Unverified => SnapshotState::Snapshotted,
             UpdateState::Merging | UpdateState::MergeNeedsReboot => SnapshotState::Merging,
             UpdateState::MergeFailed => SnapshotState::MergeFailed,
         }
@@ -428,11 +431,22 @@ mod tests {
     #[test]
     fn update_states_map_to_phases() {
         assert_eq!(phase(&encoded(UpdateState::Unverified)), SnapshotState::Snapshotted);
-        assert_eq!(phase(&encoded(UpdateState::Initiated)), SnapshotState::Snapshotted);
+        assert_eq!(phase(&encoded(UpdateState::Initiated)), SnapshotState::Initiated);
         assert_eq!(phase(&encoded(UpdateState::Merging)), SnapshotState::Merging);
         assert_eq!(phase(&encoded(UpdateState::MergeNeedsReboot)), SnapshotState::Merging);
         assert_eq!(phase(&encoded(UpdateState::MergeFailed)), SnapshotState::MergeFailed);
         assert_eq!(phase(&encoded(UpdateState::MergeCompleted)), SnapshotState::None);
+        assert_eq!(phase(&encoded(UpdateState::Cancelled)), SnapshotState::None);
+    }
+
+    #[test]
+    fn preparing_userspace_snapshots_does_not_mean_the_update_was_written() {
+        // Ace 7: state 1, snapuserd and userspace snapshots, no snapshot-boot.
+        let preparing = [0x08, 1, 0x28, 1, 0x48, 1];
+        assert_eq!(phase(&preparing), SnapshotState::Initiated);
+        assert_eq!(phase(b"initiated"), SnapshotState::Initiated);
+        assert_eq!(phase(&[0x08, 2, 0x28, 1, 0x48, 1]), SnapshotState::Snapshotted);
+        assert_eq!(phase(b"unverified"), SnapshotState::Snapshotted);
     }
 
     #[test]
